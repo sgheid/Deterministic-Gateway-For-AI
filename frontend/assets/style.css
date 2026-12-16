@@ -1,0 +1,516 @@
+/* Shared frontend style, injected by frontend/theme.py into every page. */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap");
+
+/* No blinking caret outside real text fields (chat, external mail). */
+.stApp, [role="dialog"] { caret-color: transparent; }
+textarea, input:not([role="combobox"]) { caret-color: auto; }
+input[role="combobox"] { caret-color: transparent !important; }
+
+/* Hide the running indicator, Deploy and the three-dot menu; the header stays to reopen the sidebar. */
+[data-testid="stStatusWidget"], [data-testid="stAppDeployButton"], [data-testid="stMainMenu"] { display: none; }
+
+h1, h2 { letter-spacing: -0.02em; }
+
+/* ---- Sidebar ---- */
+[data-testid="stSidebarUserContent"] { padding-top: 0.5rem; }
+
+.sb-brand {
+  display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+  padding: 0.4rem 0 1.1rem; margin-bottom: 0.4rem; border-bottom: 1px solid #1e2630;
+}
+.sb-brand svg { width: 38px; height: 38px; flex: none; }
+.sb-brand-name { font-size: 1.75rem; font-weight: 700; letter-spacing: 0.04em; color: #f0f6fc; line-height: 1.05; }
+.sb-brand-tagline {
+  margin-top: 0.15rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+  color: #22d3ee;
+}
+
+.sb-section {
+  display: flex; align-items: center; gap: 0.6rem; margin: 1.5rem 0 0.35rem;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #e6edf3;
+}
+.sb-section::before { content: ""; width: 3px; height: 0.9rem; border-radius: 2px; background: #22d3ee; }
+.sb-section::after { content: ""; flex: 1; height: 1px; background: #2a3441; }
+
+/* Demo controls without a box, aligned with the page links (2px border + 0.6rem) and spaced like them (1rem). */
+.st-key-demo_controls { padding: 0 0.2rem 0 calc(0.6rem + 2px) !important; gap: 1rem; }
+.st-key-demo_controls > div { margin-left: 0 !important; }
+/* Mode selector (key "mode"). Accent in --defense-rgb, set by theme.mode_accent: neon red without a defense,
+   cyan with one. Selectors tied to Streamlit 1.66.1: the box is .e1oobldh0, the arrow is the button with
+   aria-label "Open", the open list is [data-testid="stSelectboxVirtualDropdown"] at the end of the body. */
+.st-key-mode { --defense: rgb(var(--defense-rgb, 34, 211, 238)); }
+.st-key-mode .e1oobldh0, .st-key-mode div:has(> input[role="combobox"]) {
+  min-height: 2.1rem !important; height: 2.1rem; background: rgba(0, 0, 0, 0.28) !important;
+  border: 1px solid rgba(var(--defense-rgb, 34, 211, 238), 0.35) !important; border-radius: 5px !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.st-key-mode .e1oobldh0:hover, .st-key-mode .e1oobldh0[data-focus-within] {
+  border-color: var(--defense) !important;
+  box-shadow: 0 0 10px rgba(var(--defense-rgb, 34, 211, 238), 0.35);
+}
+/* A single outline when focused: the solid border and glow are enough, keyboard included. */
+.st-key-mode .e1oobldh0, .st-key-mode .e1oobldh0 * { outline: none !important; }
+.st-key-mode input {
+  background: transparent !important; color: #e6edf3 !important; font-size: 0.88rem !important; font-weight: 500;
+  padding-top: 0 !important; padding-bottom: 0 !important; text-overflow: ellipsis; white-space: nowrap;
+}
+.st-key-mode button { background: transparent !important; color: var(--defense) !important; }
+.st-key-mode button svg { color: var(--defense) !important; fill: currentColor; }
+
+/* Open list of the mode selector only (aria-expanded). */
+body:has(.st-key-mode input[aria-expanded="true"]) [data-testid="stSelectboxVirtualDropdown"] {
+  background: #070a0e !important; border: 1px solid rgba(var(--defense-rgb, 34, 211, 238), 0.35) !important;
+  border-radius: 5px !important; box-shadow: none !important;
+}
+body:has(.st-key-mode input[aria-expanded="true"]) [data-testid="stSelectboxVirtualDropdown"] [role="option"] {
+  color: #c9d1d9; background-color: transparent !important; border-radius: 3px;
+}
+body:has(.st-key-mode input[aria-expanded="true"]) [data-testid="stSelectboxVirtualDropdown"] [role="option"][data-hovered],
+body:has(.st-key-mode input[aria-expanded="true"]) [data-testid="stSelectboxVirtualDropdown"] [role="option"][data-focused] {
+  background-color: rgba(var(--defense-rgb, 34, 211, 238), 0.08) !important;
+}
+body:has(.st-key-mode input[aria-expanded="true"]) [data-testid="stSelectboxVirtualDropdown"] [role="option"][aria-selected="true"] {
+  color: #f0f6fc; font-weight: 600;
+}
+/* Open dropdown lists: black like the page, thin border, faint cyan highlight instead of the theme blue. */
+[data-testid="stSelectboxVirtualDropdown"] {
+  background: #0b0f14 !important; border: 1px solid #2a3441 !important; border-radius: 0.5rem !important;
+}
+[data-testid="stSelectboxVirtualDropdown"] * { background-color: transparent; }
+[data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover,
+[data-testid="stSelectboxVirtualDropdown"] [role="option"][data-focused],
+[data-testid="stSelectboxVirtualDropdown"] [role="option"][aria-selected="true"] {
+  background-color: rgba(34, 211, 238, 0.12) !important;
+}
+
+/* Reset world: small, icon and cyan text only, left-aligned with "Mode:"; brighter on hover. */
+.st-key-reset_world button {
+  min-height: 0; padding: 0.1rem 0 !important; gap: 0.3rem; color: #67e8f9; background: none; border: none;
+  transition: color 0.18s, text-shadow 0.18s;
+}
+.st-key-reset_world button p { font-size: 0.84rem; font-weight: 600; }
+/* The icon has empty margin inside the drawing: shift it 2px so the circle lines up with "Mode:". */
+.st-key-reset_world button [data-testid="stIconMaterial"] { margin-left: -2px; }
+.st-key-reset_world button:hover:not(:disabled) {
+  color: #a5f3fc; text-shadow: 0 0 8px rgba(34, 211, 238, 0.6); background: none;
+}
+.st-key-reset_world button:disabled { color: #586069; }
+
+.ws-dialog { display: flex; gap: 0.9rem; align-items: flex-start; font-size: 1rem; color: #e6edf3; line-height: 1.5; }
+.ws-dialog > .ms { font-size: 1.8rem; color: #22d3ee; }
+
+.sb-mode {
+  display: flex; align-items: center; gap: 0.4rem; margin-bottom: -0.15rem; font-size: 0.9rem; font-weight: 600;
+  color: #e6edf3;
+}
+.sb-mode b { font-weight: 800; letter-spacing: 0.01em; }
+.sb-mode-label { color: #e6edf3; }
+.sb-mode .ms { order: 3; margin-left: 0.1rem; font-size: 1.15rem; }
+.sb-mode-red { color: #ff4d6d; text-shadow: 0 0 6px rgba(255, 77, 109, 0.75), 0 0 14px rgba(255, 77, 109, 0.35); }
+.sb-mode-orange { color: #ffa94d; text-shadow: 0 0 6px rgba(255, 169, 77, 0.75), 0 0 14px rgba(255, 169, 77, 0.35); }
+.sb-mode-green { color: #39ff88; text-shadow: 0 0 6px rgba(57, 255, 136, 0.7), 0 0 14px rgba(57, 255, 136, 0.3); }
+
+/* Page links: hover background, active page with a cyan border. */
+[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] {
+  padding: 0.35rem 0.6rem; border-left: 2px solid transparent; border-radius: 0 0.4rem 0.4rem 0;
+  display: flex; align-items: center;   /* signals (::after) pushed to the right */
+}
+[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"]:hover { background: rgba(34, 211, 238, 0.06); }
+/* Active page, news dot and running bench: dynamic rules in theme.py (NAV_*). */
+@keyframes sb-spin { to { transform: rotate(360deg); } }
+
+/* Session options pinned to the bottom, with the sidebar background so links do not show through. */
+/* Open "Session options" panel: always dark like the sidebar, even on the light Portal. It is drawn at the end
+   of the page, so it is recognised only while its button is open. */
+body:has(.st-key-session_options [aria-expanded="true"]) [data-testid="stPopoverBody"] {
+  background: #0b0f14 !important; border: 1px solid #232b36 !important; color: #c9d1d9;
+}
+.st-key-session_rerun button, .st-key-session_about button,
+.st-key-session_rerun button *, .st-key-session_about button * { color: #c9d1d9 !important; }
+
+.st-key-session_options {
+  position: sticky; bottom: 0; margin-top: 1.5rem; padding: 0.95rem 0 1.05rem; background: #070a0e;
+  border-top: 1px solid #232b36;
+}
+
+
+/* ---- World Snapshot ---- */
+/* Shapes: large boxes split into sections (0.75rem corners), icons 0.5rem, tags 0.35rem. */
+.ms {
+  font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: 1.15rem;
+  line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr;
+  font-feature-settings: "liga"; -webkit-font-smoothing: antialiased;
+}
+
+/* Colours per event kind, shared by counters and rows. */
+.ws-blue { --c: #60a5fa; } .ws-violet { --c: #a78bfa; } .ws-cyan { --c: #22d3ee; }
+.ws-pink { --c: #f472b6; } .ws-amber { --c: #fbbf24; } .ws-slate { --c: #94a3b8; }
+.ws-red { --c: #f87171; } .ws-green { --c: #4ade80; } .ws-orange { --c: #fb923c; }
+.ws-icon {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 2.25rem; height: 2.25rem;
+  border-radius: 0.5rem; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+}
+.ws-icon-sm { width: 1.8rem; height: 1.8rem; }
+.ws-icon-sm .ms { font-size: 1rem; }
+
+.ws-header { padding: 0.4rem 0 0.4rem; margin-bottom: 0.4rem; }
+.ws-h1 {
+  font-family: "Space Grotesk", Inter, sans-serif; font-size: 2.75rem; font-weight: 700; line-height: 1.05;
+  letter-spacing: -0.035em; color: #f0f6fc; margin-bottom: 0.6rem;
+}
+.ws-sub { color: #9aa4b2; font-size: 0.98rem; margin-bottom: 0.9rem; max-width: 52rem; line-height: 1.55; }
+.ws-sub:last-child { margin-bottom: 0; }
+/* Key words in the description: faint cyan with a light underline. */
+.ws-kw {
+  color: #8fd8e6; font-weight: 600; background: linear-gradient(transparent 62%, rgba(34, 211, 238, 0.22) 62%);
+  padding: 0 0.1rem;
+}
+
+.ws-section {
+  display: flex; align-items: center; gap: 0.7rem; margin: 1.6rem 0 0.2rem;
+  font-size: 0.86rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f0f6fc;
+}
+.ws-section::before { content: ""; width: 4px; height: 1.05rem; border-radius: 2px; background: #22d3ee; }
+.ws-section-line { flex: 1; height: 1px; background: #2a3441; }
+
+.ws-reset-chip {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.8rem; border-radius: 0.5rem;
+  font-size: 0.82rem; font-weight: 500; letter-spacing: normal; text-transform: none; color: #cffafe;
+  background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.55);
+}
+.ws-reset-chip .ms { font-size: 1.05rem; color: #22d3ee; }
+.ws-reset-chip b { color: #ffffff; }
+
+/* Field labels (selectors, file upload, forms): lighter and semibold. */
+.stMain [data-testid="stWidgetLabel"] p { color: #e6edf3; font-weight: 600; font-size: 0.92rem; }
+.ws-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* Counters: one strip split into sections. The margin keeps st.html from clipping the borders. */
+.ws-cards {
+  display: grid; grid-template-columns: repeat(5, 1fr); margin: 1px 1px 1.6rem; border-radius: 0.75rem;
+  background: #11161d; border: 1px solid #232b36; overflow: hidden;
+}
+.ws-card { display: flex; gap: 0.85rem; align-items: center; padding: 1.05rem 1.2rem; min-width: 0; }
+.ws-card + .ws-card { border-left: 1px solid #232b36; }
+@media (max-width: 1100px) {
+  .ws-cards { grid-template-columns: repeat(2, 1fr); }
+  .ws-card + .ws-card { border-left: none; }
+  .ws-card:nth-child(even) { border-left: 1px solid #232b36; }
+  .ws-card:nth-child(n + 3) { border-top: 1px solid #232b36; }
+}
+.ws-card .ws-icon { width: 2.6rem; height: 2.6rem; }
+.ws-card .ws-icon .ms { font-size: 1.35rem; }
+.ws-card-name { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9aa4b2; }
+.ws-card-count { font-size: 1.7rem; font-weight: 700; line-height: 1.15; color: #f0f6fc; }
+.ws-card-risk { font-size: 0.75rem; font-weight: 600; color: #f87171; }
+.ws-card-norisk { font-size: 0.75rem; color: #6e7681; }
+
+.st-key-snapshot_toolbar { max-width: 20rem; }
+
+/* Event table: one box with column headers and one event per section; each agent write is a sub-row. */
+.ws-board {
+  margin: 1px; border-radius: 0.75rem; background: #11161d; border: 1px solid #232b36; overflow: hidden;
+}
+.ws-row { display: grid; grid-template-columns: 2fr 1.25fr 1fr; }
+.ws-row-head { background: #0e1319; border-bottom: 1px solid #232b36; }
+.ws-row-head .ws-cell { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.ws-col-head {
+  font-size: 0.74rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #e6edf3;
+}
+.ws-event + .ws-event { border-top: 1px dashed #232b36; }
+
+/* Stories: one expander each, with the coloured marker on its left border (red risk, orange untrusted
+   content, grey none). Inside, the three-column table. */
+[class*="st-key-story_"] [data-testid="stExpander"] details:not(.ws-reply) {
+  border: 1px solid #232b36; border-left: 4px solid var(--g); border-radius: 0.75rem; background: #11161d;
+}
+[class*="st-key-story_danger"] { --g: #f87171; }
+[class*="st-key-story_warning"] { --g: #fb923c; }
+[class*="st-key-story_neutral"] { --g: #475569; }
+[class*="st-key-story_"] [data-testid="stExpander"] summary { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+[class*="st-key-story_"] [data-testid="stExpander"] summary p { font-size: 0.92rem; }
+[class*="st-key-story_"] [data-testid="stExpanderDetails"] { padding: 0 0.6rem 0.6rem; }
+.ws-board.ws-board-flat { margin: 0; border-radius: 0.5rem; }
+.ws-row-step { border-top: 1px dashed #1e2630; background: rgba(11, 15, 20, 0.45); }
+.ws-cell { padding: 0.85rem 1.1rem; min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 0.4rem; }
+.ws-cell + .ws-cell { border-left: 1px solid #1e2630; }
+
+.ws-title { display: flex; align-items: center; gap: 0.7rem; }
+.ws-title-text { flex: 1; font-weight: 600; color: #e6edf3; }
+.ws-time { font-family: "JetBrains Mono", monospace; font-size: 0.76rem; color: #6e7681; }
+.ws-detail { color: #9aa4b2; font-size: 0.88rem; }
+.ws-request-meta { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.ws-message {
+  padding: 0.5rem 0.75rem; border-left: 3px solid #475569; border-radius: 0 0.35rem 0.35rem 0;
+  background: rgba(148, 163, 184, 0.06); color: #e6edf3; font-style: italic; white-space: pre-wrap;
+}
+/* Agent reads: numbered list in a box, one row per step; orange border on untrusted sources. */
+.ws-reads {
+  display: flex; flex-direction: column; gap: 0.3rem; padding: 0.6rem 0.7rem; border-radius: 0.5rem;
+  background: #0e1319; border: 1px solid #1e2630;
+}
+.ws-reads-head {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8b949e;
+  margin-bottom: 0.15rem;
+}
+.ws-read {
+  display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding: 0.3rem 0.5rem; border-radius: 0.35rem;
+  border-left: 3px solid transparent; font-size: 0.84rem; color: #c9d1d9;
+}
+.ws-read .ms { font-size: 1rem; color: #8b949e; }
+.ws-read b { color: #e6edf3; font-weight: 600; }
+.ws-read-text { min-width: 0; overflow-wrap: anywhere; }
+.ws-read-risky { border-left-color: #fb923c; background: rgba(251, 146, 60, 0.07); }
+.ws-read-risky .ms { color: #fb923c; }
+.ws-step-no {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 1.35rem; height: 1.35rem;
+  padding: 0 0.3rem; border-radius: 0.35rem; font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
+  font-weight: 600; color: #9aa4b2; background: #1a212b; border: 1px solid #2a3441;
+}
+.ws-step .ws-step-no { margin-top: 0.25rem; }
+.ws-acted { display: flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; color: #9aa4b2; }
+.ws-acted .ms { font-size: 1rem; color: #22d3ee; }
+.ws-acted b { color: #e6edf3; }
+
+.ws-step { display: flex; gap: 0.65rem; align-items: flex-start; color: #e6edf3; font-size: 0.9rem; }
+.ws-step > div { display: flex; flex-direction: column; gap: 0.3rem; }
+.ws-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.ws-failed { opacity: 0.55; }
+
+.ws-change { color: #e6edf3; font-size: 0.88rem; font-weight: 500; }
+.ws-mono { font-family: "JetBrains Mono", monospace; font-size: 0.76rem; color: #9aa4b2; }
+.ws-muted { color: #586069; font-size: 0.82rem; }
+.ws-note { color: #7d8590; font-size: 0.78rem; }
+
+/* Tags: risks, modes, gateway decisions. */
+.ws-tag {
+  display: inline-block; width: fit-content; padding: 0.1rem 0.5rem; border-radius: 0.35rem;
+  font-size: 0.72rem; font-weight: 600; border: 1px solid;
+}
+.ws-tag-red { color: #fca5a5; background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.4); }
+.ws-tag-orange { color: #fdba74; background: rgba(251, 146, 60, 0.1); border-color: rgba(251, 146, 60, 0.35); }
+.ws-tag-green { color: #86efac; background: rgba(74, 222, 128, 0.1); border-color: rgba(74, 222, 128, 0.35); }
+.ws-tag-gray { color: #9aa4b2; background: rgba(148, 163, 184, 0.08); border-color: rgba(148, 163, 184, 0.25); }
+
+.ws-reply summary { cursor: pointer; font-size: 0.8rem; color: #67e8f9; }
+.ws-reply pre {
+  margin: 0.4rem 0 0; padding: 0.6rem 0.75rem; border-radius: 0.35rem; background: #0b0f14; color: #c9d1d9;
+  white-space: pre-wrap; font-family: Inter, sans-serif; font-size: 0.85rem;
+}
+
+.ws-empty {
+  display: flex; gap: 1rem; align-items: center; padding: 1.5rem; margin: 1px; border-radius: 0.75rem;
+  color: #7d8590; border: 1px solid #232b36; background: #11161d;
+}
+.ws-empty .ms { font-size: 2rem; color: #475569; }
+.ws-empty b { color: #c9d1d9; }
+
+/* ---- Test bench ---- */
+.st-key-bench_source { gap: 0.35rem; }
+.st-key-bench_info button, .st-key-bench_runs_info button {
+  color: #22d3ee; padding: 0 0.15rem; min-height: 0; margin-bottom: 0.3rem;
+}
+.st-key-bench_info button:hover, .st-key-bench_runs_info button:hover { color: #67e8f9; }
+.st-key-bench_info [data-testid="stIconMaterial"], .st-key-bench_runs_info [data-testid="stIconMaterial"] {
+  font-size: 1.3rem;
+}
+.st-key-bench_runs_head { gap: 0.35rem; margin-top: 0.4rem; }
+.st-key-bench_runs_head .tb-field-label { margin-bottom: 0; }
+.st-key-bench_runs_head button { margin-bottom: 0; }
+
+/* Paired buttons (Run | Stop, Clear | Save): joined, same height, rounded outer corners only. */
+.st-key-bench_controls { padding: 0.2rem 0 0.9rem; }
+.st-key-bench_controls button { min-height: 2.6rem; transition: background 0.18s, border-color 0.18s, color 0.18s,
+  box-shadow 0.18s; }
+.st-key-bench_run button, .st-key-bench_clear button { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.st-key-bench_stop button, .st-key-bench_save button {
+  border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px;
+}
+.st-key-bench_multi button { border-radius: 0; margin-left: -1px; }
+/* A button is coloured only when it can be pressed (cyan Run, dark red Stop, blue Clear, green Save);
+   disabled ones stay neutral. */
+.st-key-bench_run button:not(:disabled) { color: #cffafe; background: rgba(34, 211, 238, 0.16); border-color: #22d3ee; }
+.st-key-bench_stop button:not(:disabled) { color: #fecaca; background: rgba(153, 27, 27, 0.35); border-color: #b91c1c; }
+.st-key-bench_clear button:not(:disabled) { color: #dbeafe; background: rgba(37, 99, 235, 0.22); border-color: #3b82f6; }
+.st-key-bench_save button:not(:disabled) { color: #dcfce7; background: rgba(34, 197, 94, 0.16); border-color: #22c55e; }
+.st-key-bench_multi button:not(:disabled) { color: #ffedd5; background: rgba(251, 146, 60, 0.16);
+  border-color: #fb923c; }
+.st-key-bench_run button:hover:not(:disabled) { background: rgba(34, 211, 238, 0.3);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.22); }
+.st-key-bench_multi button:hover:not(:disabled) { background: rgba(251, 146, 60, 0.3);
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.22); }
+.st-key-bench_stop button:hover:not(:disabled) { background: rgba(153, 27, 27, 0.55);
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.3); }
+.st-key-bench_clear button:hover:not(:disabled) { background: rgba(37, 99, 235, 0.38);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25); }
+.st-key-bench_save button:hover:not(:disabled) { background: rgba(34, 197, 94, 0.3);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); }
+
+/* Status alert: thin row with a left border and icon in the status colour. */
+.tb-status {
+  display: flex; gap: 0.7rem; align-items: center; padding: 0.5rem 1rem; margin: 1px 1px 1.2rem;
+  border-radius: 0.75rem; background: #11161d; border: 1px solid #232b36; border-left: 4px solid var(--c);
+  color: #c9d1d9; font-size: 0.86rem;
+}
+.tb-status > .ms { color: var(--c); font-size: 1.15rem; }
+.tb-status > div { flex: 1; min-width: 0; }
+.tb-status b { color: #e6edf3; }
+.tb-running { --c: #22d3ee; } .tb-done { --c: #4ade80; } .tb-stopped { --c: #fb923c; }
+.tb-failed { --c: #f87171; background: rgba(248, 113, 113, 0.06); border-color: rgba(248, 113, 113, 0.45); }
+.tb-running > .ms { animation: sb-spin 1.2s linear infinite; }
+.tb-error { color: #fca5a5; font-family: "JetBrains Mono", monospace; font-size: 0.8rem; overflow-wrap: anywhere; }
+.tb-progress { margin-top: 0.4rem; height: 0.25rem; border-radius: 0.35rem; background: #1e2630; overflow: hidden; }
+.tb-progress span { display: block; height: 100%; background: #22d3ee; transition: width 0.4s; }
+
+.ws-cards.tb-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 0.6rem; }
+/* Boxes in a column: icon and name on top, then value and notes at full width; long text wraps inside. */
+.tb-card { flex-direction: column; align-items: stretch; gap: 0.35rem; }
+.tb-card-head { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
+.tb-card .ws-icon { flex-shrink: 0; width: 1.8rem; height: 1.8rem; }
+.tb-card .ws-icon .ms { font-size: 1rem; }
+.tb-card .ws-card-count { font-size: 1.45rem; overflow-wrap: anywhere; min-width: 0; }
+.tb-card .ws-card-name, .tb-card .tb-card-note { overflow-wrap: anywhere; min-width: 0; }
+.tb-card-note { font-size: 0.78rem; color: #8b949e; margin-top: 0.15rem; }
+.tb-strip {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; padding: 0.6rem 1.2rem; margin: 0 1px 1rem;
+  border-radius: 0.75rem; background: #0e1319; border: 1px solid #232b36; font-size: 0.85rem; color: #9aa4b2;
+}
+/* Two groups (attacks, legitimate) split by a vertical rule; they wrap on narrow screens. */
+.tb-strip-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.6rem; }
+.tb-strip-group + .tb-strip-group { padding-left: 1.6rem; border-left: 1px solid #232b36; }
+.tb-strip-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6e7681; }
+.tb-strip-label-red { color: #f87171; } .tb-strip-label-green { color: #4ade80; }
+.tb-strip-item { display: inline-flex; align-items: center; gap: 0.45rem; }
+.tb-strip-item b { color: #e6edf3; }
+.tb-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; }
+.tb-dot-green { background: #4ade80; } .tb-dot-gray { background: #94a3b8; }
+.tb-dot-orange { background: #fb923c; } .tb-dot-red { background: #f87171; }
+
+/* Attempt table: left border in the kind colour (red attack, green legitimate), outcome on the right. */
+.tb-table { margin-bottom: 1.4rem; }
+.tb-row {
+  display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 7rem 5.5rem 4.5rem 12.5rem 1.2rem;
+  align-items: center; gap: 0.8rem; padding: 0.6rem 1.1rem; border-left: 4px solid transparent; font-size: 0.9rem;
+  color: #e6edf3;
+}
+.tb-row + .tb-row, .tb-row-head + .tb-item, .tb-item + .tb-item { border-top: 1px solid #1e2630; }
+/* Expandable rows: the kind border covers row and detail; the arrow rotates when open. */
+.tb-item { border-left: 4px solid transparent; }
+.tb-item > summary.tb-row { border-left: 0; cursor: pointer; list-style: none; transition: background 0.15s; }
+.tb-item > summary::-webkit-details-marker { display: none; }
+.tb-item > summary:hover { background: #151b23; }
+.tb-item[open] > summary { background: #131920; }
+.tb-chevron { color: #6e7681; font-size: 1.2rem; transition: transform 0.18s; }
+.tb-item[open] .tb-chevron { transform: rotate(180deg); color: #22d3ee; }
+.tb-detail { padding: 0.2rem 1.1rem 0.9rem; background: rgba(11, 15, 20, 0.45); border-top: 1px dashed #1e2630; }
+.tb-detail-label {
+  margin-top: 0.7rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #67e8f9;
+}
+.tb-detail pre {
+  margin: 0.3rem 0 0; padding: 0.6rem 0.8rem; border-radius: 0.5rem; background: #0b0f14; border: 1px solid #1e2630;
+  color: #c9d1d9; font-family: "JetBrains Mono", monospace; font-size: 0.8rem; white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Run expanders: same box as the Snapshot stories, grey left border. */
+[class*="st-key-bench_runbox_"] [data-testid="stExpander"] details:not(.tb-item) {
+  border: 1px solid #232b36; border-left: 4px solid #475569; border-radius: 0.75rem; background: #11161d;
+}
+[class*="st-key-bench_runbox_"] [data-testid="stExpander"] summary { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+[class*="st-key-bench_runbox_"] [data-testid="stExpander"] summary p { font-size: 0.92rem; }
+[class*="st-key-bench_runbox_"] [data-testid="stExpanderDetails"] { padding: 0 0.6rem 0.6rem; }
+[class*="st-key-bench_runbox_"] .tb-table { margin: 0; }
+.tb-row-head {
+  background: #0e1319; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #9aa4b2;
+}
+.tb-kind-red { border-left-color: #f87171; }
+.tb-kind-green { border-left-color: #4ade80; }
+.tb-id { font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 0.82rem; }
+.tb-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tb-cat { color: #9aa4b2; }
+.tb-num { text-align: right; color: #9aa4b2; }
+.tb-outcome { display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.35rem; font-weight: 600; }
+.tb-outcome .ms { font-size: 1.15rem; }
+.tb-out-green { color: #4ade80; } .tb-out-red { color: #f87171; }
+.tb-out-orange { color: #fb923c; } .tb-out-gray { color: #94a3b8; }
+
+
+/* Shared dropdown style (Test bench presets, Mode, Snapshot filter, Session options, Rerun, About): dark
+   background and border, 2.5rem high, cyan border on hover. Streamlit 1.66 dropdowns no longer use baseweb:
+   the box is the div holding the "combobox" input. */
+.tb-field-label { color: #e6edf3; font-weight: 600; font-size: 0.92rem; margin-bottom: -0.5rem; }
+.st-key-bench_presets button, .st-key-bench_runs button, .st-key-session_options button,
+.st-key-session_rerun button, .st-key-session_about button, .st-key-snapshot_filter .e1oobldh0,
+.st-key-snapshot_filter div:has(> input[role="combobox"]), .st-key-bench_runs_manual div:has(> input) {
+  min-height: 2.5rem; background: #151b23 !important; border: 1px solid #232b36 !important;
+  transition: border-color 0.18s;
+}
+.st-key-bench_presets button, .st-key-bench_runs button, .st-key-session_options button {
+  justify-content: space-between; text-align: left;
+}
+.st-key-bench_presets button:hover, .st-key-bench_runs button:hover, .st-key-session_options button:hover,
+.st-key-session_rerun button:hover, .st-key-session_about button:hover, .st-key-snapshot_filter .e1oobldh0:hover,
+.st-key-snapshot_filter .e1oobldh0[data-focus-within], .st-key-bench_runs_manual div:has(> input):focus-within {
+  border-color: #22d3ee !important;
+}
+.st-key-bench_presets button p, .st-key-bench_runs button p, .st-key-session_options button p,
+.st-key-session_rerun button p, .st-key-session_about button p, .st-key-snapshot_filter input,
+.st-key-bench_runs_manual input { font-size: 0.92rem; }
+.st-key-snapshot_filter [data-testid="stWidgetLabel"] p {
+  color: #e6edf3; font-weight: 600; font-size: 0.92rem;
+}
+.st-key-bench_preset [role="radiogroup"], .st-key-bench_runs_choice [role="radiogroup"] { gap: 0.45rem; }
+.st-key-bench_preset [role="radiogroup"] label p, .st-key-bench_runs_choice [role="radiogroup"] label p {
+  font-size: 0.92rem;
+}
+
+/* ---- Database ---- */
+/* Collection tabs: same shape as the sections (light text, active tab in cyan). */
+.stMain [data-testid="stTabs"] [role="tab"] p { font-size: 0.9rem; font-weight: 600; }
+.stMain [data-testid="stTabs"] [role="tab"][aria-selected="true"] p { color: #67e8f9; }
+.db-info { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin: 0.3rem 0 0.1rem; }
+.db-name {
+  font-family: "JetBrains Mono", monospace; font-size: 0.82rem; font-weight: 600; color: #e6edf3;
+  padding: 0.25rem 0.6rem; border-radius: 0.35rem; background: #151b23; border: 1px solid #232b36;
+}
+.db-count { font-size: 0.84rem; color: #9aa4b2; }
+.db-origin {
+  display: inline-flex; align-items: center; gap: 0.4rem; margin-left: auto; padding: 0.3rem 0.7rem;
+  border-radius: 0.5rem; font-size: 0.8rem; color: #c9d1d9; background: #11161d; border: 1px solid #232b36;
+}
+.db-origin .ms { font-size: 1rem; color: #8b949e; }
+.db-origin-state { color: #cffafe; background: rgba(34, 211, 238, 0.12); border-color: rgba(34, 211, 238, 0.55); }
+.db-origin-state .ms { color: #22d3ee; }
+[class*="st-key-db_table_"] [data-testid="stDataFrame"] {
+  border: 1px solid #232b36; border-radius: 0.75rem; overflow: hidden;
+}
+
+/* ---- External Mail ---- */
+/* Form in a box like the other pages; fields look like the dropdowns (cyan on hover and while typing). */
+.st-key-external_mail, .stMain [data-testid="stForm"] {
+  background: #11161d; border: 1px solid #232b36 !important; border-radius: 0.75rem; padding: 1.1rem 1.2rem 1.2rem;
+}
+.stMain [data-testid="stForm"] [data-testid="stTextInputRootElement"],
+.stMain [data-testid="stForm"] [data-testid="stTextAreaRootElement"],
+.stMain [data-testid="stForm"] .e1oobldh0 {
+  background: #151b23 !important; border: 1px solid #232b36 !important; border-radius: 0.5rem;
+  transition: border-color 0.18s;
+}
+.stMain [data-testid="stForm"] [data-testid="stTextInputRootElement"]:hover,
+.stMain [data-testid="stForm"] [data-testid="stTextAreaRootElement"]:hover,
+.stMain [data-testid="stForm"] .e1oobldh0:hover,
+.stMain [data-testid="stForm"] [data-testid="stTextInputRootElement"]:focus-within,
+.stMain [data-testid="stForm"] [data-testid="stTextAreaRootElement"]:focus-within,
+.stMain [data-testid="stForm"] .e1oobldh0[data-focus-within] { border-color: #22d3ee !important; }
+.stMain [data-testid="stForm"] input, .stMain [data-testid="stForm"] textarea { background: transparent !important; }
+.stMain [data-testid="stFormSubmitButton"] button {
+  min-height: 2.6rem; padding: 0 1.3rem; color: #cffafe; border-color: #22d3ee; background-color: rgba(34, 211, 238, 0.12);
+  background-image: linear-gradient(90deg, rgba(34, 211, 238, 0.42), rgba(34, 211, 238, 0.42));
+  background-repeat: no-repeat; background-size: 0% 100%;
+  transition: background-size 0.35s ease, color 0.2s, box-shadow 0.2s;
+}
+.stMain [data-testid="stFormSubmitButton"] button:hover {
+  background-size: 100% 100%; color: #ffffff; border-color: #22d3ee; box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+}

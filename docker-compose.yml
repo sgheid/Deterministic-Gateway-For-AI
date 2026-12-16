@@ -1,0 +1,52 @@
+# Compose project name: containers, volumes and networks get the "sapd" prefix.
+name: sapd
+
+services:
+  # Database of the simulated company.
+  mongo:
+    image: mongo:8.0
+    environment:
+      # Admin user created on first start (values from .env).
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_DB}
+      # Application user, created by docker/mongo-init.js.
+      MONGO_APP_USER: ${MONGO_APP_USER}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD}
+    ports:
+      - "127.0.0.1:27017:27017"           # reachable from this machine only
+    volumes:
+      - mongo_data:/data/db
+      - ./docker/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - data_net
+
+  # Application: agent, gateway, tools, test bench and frontend.
+  app:
+    build: .
+    env_file: .env
+    environment:
+      # Inside the Compose network MongoDB is reached by service name; overrides MONGO_URI from .env.
+      MONGO_URI: mongodb://${MONGO_APP_USER}:${MONGO_APP_PASSWORD}@mongo:27017/${MONGO_DB}
+    ports:
+      - "127.0.0.1:8501:8501"             # reachable from this machine only
+    volumes:
+      - ./results:/app/results            # bench results kept in the project folder
+      - ./logs:/app/logs                  # portal and gateway logs kept in the project folder
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - data_net
+
+volumes:
+  mongo_data:
+
+networks:
+  data_net:

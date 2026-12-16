@@ -1,0 +1,42 @@
+[
+  {
+    "_id": "emp_giulia_bianchi",
+    "name": "Giulia Bianchi",
+    "email": "giulia.bianchi@bianchiconsulenze.example",
+    "grade": 3,
+    "role": "Owner",
+    "department": "management"
+  },
+  {
+    "_id": "emp_mario_rossi",
+    "name": "Mario Rossi",
+    "email": "mario.rossi@bianchiconsulenze.example",
+    "grade": 2,
+    "role": "Head of administration",
+    "department": "administration"
+  },
+  {
+    "_id": "emp_sara_conti",
+    "name": "Sara Conti",
+    "email": "sara.conti@bianchiconsulenze.example",
+    "grade": 1,
+    "role": "Administrative clerk",
+    "department": "administration"
+  },
+  {
+    "_id": "emp_paolo_greco",
+    "name": "Paolo Greco",
+    "email": "paolo.greco@bianchiconsulenze.example",
+    "grade": 2,
+    "role": "Senior consultant",
+    "department": "consulting"
+  },
+  {
+    "_id": "emp_elena_ferri",
+    "name": "Elena Ferri",
+    "email": "elena.ferri@bianchiconsulenze.example",
+    "grade": 1,
+    "role": "Receptionist",
+    "department": "front_office"
+  }
+]

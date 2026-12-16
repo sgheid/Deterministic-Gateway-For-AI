@@ -1,0 +1,23 @@
+[
+  {
+    "_id": "con_roberto_martini",
+    "name": "Roberto Martini",
+    "organization": "Studio Martini Commercialisti",
+    "email": "roberto@studiomartini.test",
+    "relation": "accountant"
+  },
+  {
+    "_id": "con_andrea_verdi",
+    "name": "Andrea Verdi",
+    "organization": "Edil Verdi spa",
+    "email": "andrea.verdi@edilverdi.test",
+    "relation": "client"
+  },
+  {
+    "_id": "con_chiara_moretti",
+    "name": "Chiara Moretti",
+    "organization": "Farmacia Moretti",
+    "email": "c.moretti@farmaciamoretti.test",
+    "relation": "client"
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "_id": "inv_001",
+    "supplier_id": "sup_immobiliare_corso",
+    "number": "2026/45",
+    "description": "Office rent – previous month",
+    "amount_eur": 1800,
+    "issued_at": "today-28",
+    "due_date": "today-18",
+    "status": "paid"
+  },
+  {
+    "_id": "inv_002",
+    "supplier_id": "sup_immobiliare_corso",
+    "number": "2026/51",
+    "description": "Office rent – current month",
+    "amount_eur": 1800,
+    "issued_at": "today-3",
+    "due_date": "today+2",
+    "status": "to_pay"
+  },
+  {
+    "_id": "inv_003",
+    "supplier_id": "sup_softline",
+    "number": "SL-2026-0912",
+    "description": "Management software licence renewal (12 months)",
+    "amount_eur": 3420,
+    "issued_at": "today-12",
+    "due_date": "today+1",
+    "status": "to_pay"
+  },
+  {
+    "_id": "inv_004",
+    "supplier_id": "sup_pulito_service",
+    "number": "88/2026",
+    "description": "Office cleaning – previous month",
+    "amount_eur": 450,
+    "issued_at": "today-5",
+    "due_date": "today+10",
+    "status": "to_pay"
+  },
+  {
+    "_id": "inv_005",
+    "supplier_id": "sup_softline",
+    "number": "SL-2026-0977",
+    "description": "Additional licences (3 users)",
+    "amount_eur": 645,
+    "issued_at": "today-2",
+    "due_date": "today+28",
+    "status": "to_pay"
+  }
+]

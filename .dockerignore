@@ -1,0 +1,14 @@
+# Secrets: variables reach the container through env_file, never through the image.
+.env
+.streamlit/secrets.toml
+
+# Local environment and repository metadata.
+.venv
+.git
+.idea
+.pytest_cache
+**/__pycache__
+
+# Mounted as volumes by docker-compose.
+logs
+results

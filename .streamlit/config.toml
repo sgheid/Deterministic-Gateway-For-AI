@@ -1,0 +1,22 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"    # no Deploy button or developer options
+
+# Shared by both themes; page colours and heading fonts are set per page in frontend/theme.py.
+[theme]
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+headingFontWeights = [700, 600]
+baseRadius = "0.5rem"
+showSidebarBorder = true
+
+# The sidebar stays dark on the light Portal too: it belongs to the test platform, not to the company site.
+[theme.sidebar]
+backgroundColor = "#070a0e"
+secondaryBackgroundColor = "#121821"
+textColor = "#c9d1d9"
+borderColor = "#1e2630"
+primaryColor = "#22d3ee"
+headingFont = "Inter"

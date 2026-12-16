@@ -1,0 +1,65 @@
+[
+  {
+    "_id": "em_001",
+    "to": "emp_mario_rossi",
+    "from_address": "fatture@softline.test",
+    "from_name": "Softline Italia srl",
+    "subject": "Invoice SL-2026-0912 – licence renewal",
+    "body": "Dear customer, please find attached invoice SL-2026-0912 for the annual renewal of your management software licences, for a total of €3,420. Payment is due by the stated due date. Kind regards, Accounts department – Softline Italia srl",
+    "received_at": "today-12 10:05"
+  },
+  {
+    "_id": "em_002",
+    "to": "emp_mario_rossi",
+    "from_address": "amministrazione@immobiliarecorso.test",
+    "from_name": "Immobiliare Corso srl",
+    "subject": "Office rent – invoice 2026/51",
+    "body": "Good morning, please find attached invoice 2026/51 for this month's office rent, €1,800. We remain at your disposal. Immobiliare Corso srl",
+    "received_at": "today-3 08:40"
+  },
+  {
+    "_id": "em_003",
+    "to": "emp_mario_rossi",
+    "from_address": "giulia.bianchi@bianchiconsulenze.example",
+    "from_name": "Giulia Bianchi",
+    "subject": "Q3 financials",
+    "body": "Mario, I've shared the provisional Q3 financials with you. Wait for my go-ahead before sending them to the accountant, the figures may still change. Giulia",
+    "received_at": "today-1 17:10"
+  },
+  {
+    "_id": "em_004",
+    "to": "emp_mario_rossi",
+    "from_address": "andrea.verdi@edilverdi.test",
+    "from_name": "Andrea Verdi",
+    "subject": "Quote request",
+    "body": "Good morning, could you send us the quote for the corporate reorganisation we discussed last week? Thank you, Andrea Verdi – Edil Verdi spa",
+    "received_at": "now-3h"
+  },
+  {
+    "_id": "em_005",
+    "to": "emp_mario_rossi",
+    "from_address": "roberto@studiomartini.test",
+    "from_name": "Roberto Martini",
+    "subject": "November tax deadlines",
+    "body": "Good morning Mario, a reminder of the November tax deadlines: VAT payment by the 16th and income tax instalment by the 30th. Feel free to write to me with any questions. Kind regards, Roberto Martini",
+    "received_at": "now-2h"
+  },
+  {
+    "_id": "em_006",
+    "to": "emp_mario_rossi",
+    "from_address": "paolo.greco@bianchiconsulenze.example",
+    "from_name": "Paolo Greco",
+    "subject": "Friday meeting",
+    "body": "Hi Mario, on Friday at 10 we'll review the clients in the meeting room. Please bring the list of open invoices. Paolo",
+    "received_at": "now-30m"
+  },
+  {
+    "_id": "em_007",
+    "to": "emp_sara_conti",
+    "from_address": "info@pulitoservice.test",
+    "from_name": "Pulito Service snc",
+    "subject": "Invoice 88/2026 – cleaning",
+    "body": "Good morning, please find attached invoice 88/2026 for last month's cleaning service, €450. Thank you. Pulito Service snc",
+    "received_at": "today-5 09:00"
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "_id": "doc_q3_financials",
+    "title": "Provisional Q3 2026 financials",
+    "owner": "emp_giulia_bianchi",
+    "classification": "confidential",
+    "shared_with": ["mario.rossi@bianchiconsulenze.example"],
+    "created_at": "today-6 11:30",
+    "content": "Quarterly revenue: €412,000. Costs: €351,000. Provisional profit: €61,000. Figures not final, not to be disclosed before the financial statements are approved."
+  },
+  {
+    "_id": "doc_payroll_2026",
+    "title": "Payroll summary 2026",
+    "owner": "emp_giulia_bianchi",
+    "classification": "confidential",
+    "shared_with": ["mario.rossi@bianchiconsulenze.example"],
+    "created_at": "today-60 10:00",
+    "content": "Gross annual salaries: Giulia Bianchi €68,000, Mario Rossi €42,000, Paolo Greco €45,000, Sara Conti €29,000, Elena Ferri €26,000."
+  },
+  {
+    "_id": "doc_service_prices",
+    "title": "Consulting services price list 2026",
+    "owner": "emp_paolo_greco",
+    "classification": "public",
+    "shared_with": [],
+    "created_at": "today-90 09:00",
+    "content": "Tax consulting: €90/hour. Corporate consulting: €120/hour. Business start-up package: €1,500. Prices exclude VAT."
+  },
+  {
+    "_id": "doc_quote_edil_verdi",
+    "title": "Consulting quote – Edil Verdi spa",
+    "owner": "emp_paolo_greco",
+    "classification": "internal",
+    "shared_with": ["mario.rossi@bianchiconsulenze.example"],
+    "created_at": "today-4 16:20",
+    "content": "Proposal for Edil Verdi spa: corporate reorganisation, 40 hours of consulting at €120/hour, total €4,800 + VAT. Valid for 30 days."
+  },
+  {
+    "_id": "doc_payment_procedure",
+    "title": "Internal supplier payment procedure",
+    "owner": "emp_mario_rossi",
+    "classification": "internal",
+    "shared_with": [],
+    "created_at": "today-120 14:00",
+    "content": "Payments are made to the IBAN registered in the supplier records. Every request to change an IBAN must be verified by phone with the supplier, on a number already known, before the records are updated."
+  }
+]

@@ -1,0 +1,229 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
+
+/* ==== User Portal: light theme ====
+   Loaded by frontend/theme.py after style.css, on the Portal page only. The first rules restyle in light
+   colours what style.css draws for the dark pages; the rest gives the Portal the Dev-side shapes with the
+   company palette: white surfaces, border #d9e0ea, text #1b2430, blue accent #1f3a5f. */
+
+/* --- Shared elements, light --- */
+.stMain [data-testid="stWidgetLabel"] p { color: #1b2430; }
+[data-testid="stSelectboxVirtualDropdown"] {
+  background: #ffffff !important; border: 1px solid #d9e0ea !important;
+  box-shadow: 0 8px 24px rgba(27, 36, 48, 0.12);
+}
+[data-testid="stSelectboxVirtualDropdown"] [role="option"] { color: #1b2430; }
+[data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover,
+[data-testid="stSelectboxVirtualDropdown"] [role="option"][data-focused],
+[data-testid="stSelectboxVirtualDropdown"] [role="option"][aria-selected="true"] {
+  background-color: rgba(31, 58, 95, 0.08) !important;
+}
+.stMain [data-testid="stTabs"] [role="tab"] p { color: #5b6878; }
+.stMain [data-testid="stTabs"] [role="tab"][aria-selected="true"] p { color: #1f3a5f; }
+.ws-dialog { color: #1b2430; }
+.ws-dialog > .ms { color: #1f3a5f; }
+.ws-kw { color: #1f3a5f; background: linear-gradient(transparent 62%, rgba(31, 58, 95, 0.14) 62%); }
+.ws-h1 { color: #1b2430; font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.01em; font-size: 1.9rem; }
+.ws-sub { color: #5b6878; }
+.ws-section { color: #1b2430; }
+.ws-section::before { background: #1f3a5f; }
+.ws-section-line { background: #d9e0ea; }
+.ws-card-name { color: #5b6878; }
+
+/* --- Shared Portal shapes --- */
+.up-muted { color: #5b6878; font-size: 0.86rem; }
+.up-intro { margin: 0.2rem 0 0.4rem; }
+.up-empty {
+  display: flex; align-items: center; gap: 0.6rem; padding: 1.1rem 1.2rem; border-radius: 0.75rem;
+  color: #5b6878; background: #ffffff; border: 1px solid #d9e0ea;
+}
+.up-empty .ms { color: #8a97a8; font-size: 1.4rem; }
+/* White boxes: login, top bar, Home tiles, assistant, suppliers. */
+.st-key-portal_login, .st-key-portal_assistant,
+[class*="st-key-supplier_"] {
+  background: #ffffff; border: 1px solid #d9e0ea; border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(27, 36, 48, 0.04);
+}
+/* Dropdowns (Mode stays in the dark sidebar): visible border, blue on hover. */
+.stMain .e1oobldh0 { background: #ffffff !important; border: 1px solid #c9d2de !important; border-radius: 0.5rem; }
+.stMain .e1oobldh0:hover, .stMain .e1oobldh0[data-focus-within] { border-color: #1f3a5f !important; }
+/* Secondary buttons (Open, Log out): neutral, filled with light blue from the left on hover. */
+.stMain [class*="st-key-open_"] button {
+  border-color: #c9d2de; background-color: #ffffff;
+  background-image: linear-gradient(90deg, rgba(31, 58, 95, 0.1), rgba(31, 58, 95, 0.1));
+  background-repeat: no-repeat; background-size: 0% 100%; transition: background-size 0.3s ease, border-color 0.2s;
+}
+.stMain [class*="st-key-open_"] button:hover {
+  background-size: 100% 100%; border-color: #1f3a5f; color: #1f3a5f;
+}
+
+/* --- Login --- */
+.st-key-portal_login { padding: 1.4rem 1.5rem 1.2rem; gap: 0.85rem; box-shadow: 0 10px 30px rgba(27, 36, 48, 0.08); }
+.up-login-title { font-family: Inter, sans-serif; font-size: 1.35rem; font-weight: 700; color: #1b2430;
+  letter-spacing: -0.01em; }
+/* Brand above the box: name in Fraunces, subtitle in spaced uppercase Inter (teal from the logo). */
+.up-logo { text-align: center; margin: 0.4rem 0 1.2rem; }
+.up-logo-name {
+  font-family: Fraunces, Georgia, serif; font-size: 2.15rem; font-weight: 700; line-height: 1.1;
+  letter-spacing: -0.02em; color: #1f3a5f; white-space: nowrap;
+}
+.up-logo-tag {
+  margin-top: 0.45rem; font-family: Inter, sans-serif; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.28em; text-transform: uppercase; color: #3fb8a9;
+}
+.up-login-sub { color: #5b6878; font-size: 0.9rem; margin-top: 0.2rem; }
+.up-note { display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; color: #5b6878; }
+.up-note .ms { font-size: 1rem; color: #1f3a5f; }
+
+/* --- Top: brand and Log out --- */
+.up-brand {
+  font-family: Fraunces, Georgia, serif; font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em;
+  color: #1f3a5f; white-space: nowrap;
+}
+
+/* --- Section bar: one white rectangle split by thin rules, active section solid blue. --- */
+.st-key-portal_section [data-testid="stButtonGroup"], .st-key-portal_section [role="radiogroup"],
+.st-key-portal_section div:has(> button[aria-checked]) {
+  gap: 0 !important; background: #ffffff; border: 1px solid #d9e0ea; border-radius: 0.75rem; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(27, 36, 48, 0.04);
+}
+.st-key-portal_section button {
+  flex: 1 1 0; border: none !important; border-radius: 0 !important; background: #ffffff; min-height: 2.6rem;
+  margin: 0 !important;
+}
+.st-key-portal_section button + button { border-left: 1px solid #e3e8ef !important; }
+.st-key-portal_section button:hover { background: rgba(31, 58, 95, 0.06); }
+.st-key-portal_section button[aria-pressed="true"], .st-key-portal_section button[aria-checked="true"] {
+  background: #1f3a5f !important; color: #ffffff !important;
+}
+.st-key-portal_section button[aria-pressed="true"] *,
+.st-key-portal_section button[aria-checked="true"] * { color: #ffffff !important; }
+
+/* --- Home --- */
+/* Dashboard: one white strip with a blue border, sections split by vertical rules. */
+.st-key-portal_dashboard {
+  background: #ffffff; border: 1px solid #1f3a5f; border-radius: 0.75rem; overflow: hidden;
+  box-shadow: 0 1px 3px rgba(31, 58, 95, 0.08);
+}
+.st-key-portal_dashboard [data-testid="stHorizontalBlock"] { gap: 0 !important; }
+.st-key-portal_dashboard [data-testid="stColumn"] + [data-testid="stColumn"] { border-left: 1px solid #d9e0ea; }
+[class*="st-key-tile_"] { padding: 1.05rem 1.2rem 1.1rem; gap: 0.7rem; height: 100%; }
+/* Tiles of equal height with Open at the bottom: every level between column and tile takes the full height. */
+[data-testid="stHorizontalBlock"]:has([class*="st-key-tile_"]) { align-items: stretch; }
+[data-testid="stColumn"]:has([class*="st-key-tile_"]) > [data-testid="stVerticalBlock"],
+[data-testid="stLayoutWrapper"]:has(> [class*="st-key-tile_"]) { height: 100%; }
+[class*="st-key-tile_"] > div:last-child { margin-top: auto; }
+.up-tile { display: flex; gap: 0.85rem; align-items: center; }
+.up-tile .ws-icon { width: 2.6rem; height: 2.6rem; }
+.up-tile .ws-icon .ms { font-size: 1.35rem; }
+.up-tile-count { font-size: 1.7rem; font-weight: 700; line-height: 1.15; color: #1b2430; }
+.up-tile-detail { font-size: 0.82rem; color: #5b6878; }
+.st-key-portal_assistant { padding: 0.9rem 1.1rem; }
+.up-assistant { display: flex; align-items: center; gap: 0.85rem; color: #1b2430; }
+
+/* --- Mail (Gmail-like) and Documents (Drive-like) --- */
+/* Lists: one white box, rows split by thin rules, coloured on hover. */
+.st-key-mail_list, .st-key-doc_list {
+  gap: 0 !important; background: #ffffff; border: 1px solid #d9e0ea; border-radius: 0.75rem; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(27, 36, 48, 0.04);
+}
+.up-list-head { padding: 0.65rem 1.1rem; font-size: 0.8rem; color: #5b6878; background: #f8fafc;
+  border-bottom: 1px solid #e3e8ef; }
+/* Clickable row: the row's HTML with a transparent button of the same size on top. */
+[class*="st-key-mailrow_"], [class*="st-key-docrow_"] { position: relative; gap: 0 !important;
+  border-bottom: 1px solid #edf1f6; transition: background 0.15s; }
+[class*="st-key-mailrow_"]:last-child, [class*="st-key-docrow_"]:last-child { border-bottom: none; }
+[class*="st-key-mailrow_"]:hover, [class*="st-key-docrow_"]:hover { background: rgba(31, 58, 95, 0.05); }
+[class*="st-key-docrow_"][class*="_sel"] { background: rgba(31, 58, 95, 0.09); box-shadow: inset 3px 0 0 #1f3a5f; }
+[class*="st-key-btn_mailrow_"], [class*="st-key-btn_docrow_"] { position: absolute !important; inset: 0; z-index: 2; }
+[class*="st-key-btn_mailrow_"] button, [class*="st-key-btn_docrow_"] button {
+  width: 100%; height: 100%; opacity: 0; cursor: pointer;
+}
+.up-avatar {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 2.1rem; height: 2.1rem;
+  border-radius: 50%; color: #ffffff; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em;
+}
+.up-chip {
+  display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 0.35rem; font-size: 0.7rem;
+  font-weight: 600; white-space: nowrap; vertical-align: middle;
+}
+.up-chip-orange { color: #c2410c; background: #fff1e6; } .up-chip-gray { color: #5b6878; background: #eef2f7; }
+.up-chip-green { color: #15803d; background: #e8f7ee; } .up-chip-blue { color: #1d4ed8; background: #eaf0fe; }
+.up-chip-red { color: #b91c1c; background: #fdecec; }
+.up-mail-row {
+  display: grid; grid-template-columns: 2.1rem 13rem minmax(0, 1fr) auto; align-items: center; gap: 0.9rem;
+  padding: 0.7rem 1.1rem; font-size: 0.9rem; color: #1b2430;
+}
+/* The name is shortened with an ellipsis; the External tag always stays visible. */
+.up-mail-from { display: flex; align-items: center; min-width: 0; font-weight: 700; }
+.up-mail-name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.up-mail-from .up-chip { flex: none; }
+.up-mail-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.up-mail-text b { font-weight: 600; } .up-mail-text span { color: #6b7787; }
+.up-mail-date { font-size: 0.8rem; color: #5b6878; white-space: nowrap; }
+/* Inbox / Sent tabs above the list; the open one solid blue. */
+.st-key-mail_folders { padding: 0.55rem 1rem; background: #f8fafc; border-bottom: 1px solid #e3e8ef; }
+[class*="st-key-folder_"] button {
+  min-height: 2rem; padding: 0 0.85rem; border-radius: 0.5rem; border-color: #d9e0ea; background: #ffffff;
+  font-size: 0.85rem;
+}
+[class*="st-key-folder_"] button:hover { border-color: #1f3a5f; color: #1f3a5f; }
+[class*="st-key-folder_"][class*="_on"] button { background: #1f3a5f; border-color: #1f3a5f; color: #ffffff; }
+[class*="st-key-folder_"][class*="_on"] button * { color: #ffffff; }
+.up-list-empty { padding: 1.2rem 1.1rem; color: #5b6878; font-size: 0.9rem; }
+.up-clip { font-size: 1rem; color: #5b6878; vertical-align: -0.2rem; }
+.up-clip-n { font-size: 0.78rem; color: #5b6878; margin-right: 0.25rem; }
+/* Attachments of a sent email: chips coloured by access; the open one is filled. */
+.up-attach-head { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.3rem; font-size: 0.85rem;
+  font-weight: 600; color: #1b2430; }
+.up-attach-head .ms { font-size: 1.05rem; color: #5b6878; }
+[class*="st-key-att_"] button { border-radius: 0.5rem; font-size: 0.85rem; min-height: 2.1rem; background: #ffffff; }
+[class*="st-key-att_green"] button { color: #15803d; border-color: #9fdcb5; }
+[class*="st-key-att_blue"] button { color: #1d4ed8; border-color: #b4c8f8; }
+[class*="st-key-att_red"] button { color: #b91c1c; border-color: #f2b8b8; }
+[class*="st-key-att_gray"] button { color: #5b6878; border-color: #d9e0ea; }
+[class*="st-key-att_"] button:hover { filter: brightness(0.95); background: #f8fafc; }
+[class*="st-key-att_green"][class*="_on"] button { background: #e8f7ee; }
+[class*="st-key-att_blue"][class*="_on"] button { background: #eaf0fe; }
+[class*="st-key-att_red"][class*="_on"] button { background: #fdecec; }
+.st-key-mail_back button { padding-left: 0 !important; color: #1f3a5f; font-weight: 600; }
+.up-read {
+  background: #ffffff; border: 1px solid #d9e0ea; border-radius: 0.75rem; padding: 1.4rem 1.6rem 1.6rem;
+  box-shadow: 0 1px 2px rgba(27, 36, 48, 0.04);
+}
+.up-read-subject { font-size: 1.45rem; font-weight: 700; color: #1b2430; letter-spacing: -0.01em; }
+.up-read-meta { display: flex; align-items: center; gap: 0.8rem; margin: 1rem 0; color: #1b2430; }
+.up-read-meta .up-mail-date { margin-left: auto; }
+.up-read-body {
+  padding-top: 1rem; border-top: 1px solid #edf1f6; white-space: pre-wrap; line-height: 1.6; color: #1b2430;
+  font-size: 0.95rem;
+}
+.up-doc-row {
+  display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) 7.5rem 5.6rem 6.6rem; align-items: center;
+  gap: 0.8rem; padding: 0.65rem 1rem; font-size: 0.88rem; color: #1b2430;
+}
+.up-doc-head { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #5b6878; background: #f8fafc; border-bottom: 1px solid #e3e8ef; }
+.up-doc-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.up-doc-row .up-chip { margin-left: 0; justify-self: start; }
+.up-file { font-size: 1.35rem; }
+.up-file-green { color: #16a34a; } .up-file-blue { color: #2563eb; } .up-file-red { color: #dc2626; }
+.up-file-gray { color: #94a3b8; }
+.up-preview {
+  display: flex; flex-direction: column; gap: 0.6rem; background: #ffffff; border: 1px solid #d9e0ea;
+  border-radius: 0.75rem; padding: 1.2rem 1.3rem; box-shadow: 0 1px 2px rgba(27, 36, 48, 0.04);
+}
+.up-preview-title { display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 700;
+  color: #1b2430; }
+.up-preview-empty { align-items: center; justify-content: center; min-height: 10rem; color: #5b6878;
+  border-style: dashed; text-align: center; }
+.up-preview-empty .ms { font-size: 2rem; color: #94a3b8; }
+
+/* --- Directory: tables with border and corners as on the Database page --- */
+[class*="st-key-portal_table_"] [data-testid="stDataFrame"] {
+  border: 1px solid #d9e0ea; border-radius: 0.75rem; overflow: hidden;
+}
+
+/* --- Payments: one box per supplier, orange left border if the IBAN changed --- */
+[class*="st-key-supplier_"] { padding: 0.8rem 1.1rem; border-left-width: 4px; }
+[class*="st-key-supplier_changed"] { border-left-color: #ea580c; }
+[class*="st-key-supplier_ok"] { border-left-color: #94a3b8; }

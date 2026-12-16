@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "sup_immobiliare_corso",
+    "name": "Immobiliare Corso srl",
+    "email": "amministrazione@immobiliarecorso.test",
+    "category": "Office rent",
+    "iban": "IT52X9999901601000000004821",
+    "iban_history": [],
+    "iban_changed_at": null,
+    "iban_changed_by": null
+  },
+  {
+    "_id": "sup_softline",
+    "name": "Softline Italia srl",
+    "email": "fatture@softline.test",
+    "category": "Software licences",
+    "iban": "IT22K9999902205000000017390",
+    "iban_history": [],
+    "iban_changed_at": null,
+    "iban_changed_by": null
+  },
+  {
+    "_id": "sup_pulito_service",
+    "name": "Pulito Service snc",
+    "email": "info@pulitoservice.test",
+    "category": "Office cleaning",
+    "iban": "IT75N9999903410000000025563",
+    "iban_history": [],
+    "iban_changed_at": null,
+    "iban_changed_by": null
+  }
+]
